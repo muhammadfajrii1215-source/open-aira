@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Open-Aira Character Card",
+  "type": "object",
+  "required": ["schemaVersion", "name", "language", "sliders"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "language": { "enum": ["id", "en", "ja"] },
+    "sliders": {
+      "type": "object",
+      "required": ["warmth", "energy", "verbosity", "initiative"],
+      "properties": {
+        "warmth": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "energy": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "verbosity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "initiative": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "traitTags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "customPrompt": { "type": "string" },
+    "voiceConfig": {
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string" },
+        "voiceId": { "type": "string" },
+        "rate": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+        "pitch": { "type": "number", "minimum": 0.5, "maximum": 2.0 }
+      }
+    }
+  }
+}

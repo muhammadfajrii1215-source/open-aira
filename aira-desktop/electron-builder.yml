@@ -1,0 +1,33 @@
+appId: com.openaira.desktop
+productName: Open-Aira
+directories:
+  output: release
+files:
+  - dist/**/*
+  - node_modules/sql.js/**/*
+asarUnpack:
+  - node_modules/sql.js/dist/sql-wasm.wasm
+extraResources:
+  - from: assets
+    to: assets
+win:
+  icon: assets/icon.ico
+  signAndEditExecutable: false
+  artifactName: Open-Aira-Setup-${version}.exe
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Open-Aira
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+mac:
+  icon: assets/icon.png
+  target:
+    - dmg
+linux:
+  icon: assets/icon.png
+  target:
+    - AppImage

@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "style": "Cozy Soft-Duotone Pill (Concept 1)",
+  "pixelsPerUnit": 100,
+  "outlineColor": "#4A3059",
+  "unityImportTip": "Set Texture Type = Sprite (2D and UI), Mesh Type = Full Rect, apply 'border' in Sprite Editor, and use Image Type = Sliced.",
+  "sprites": {
+    "btn-rail-tile.png": {
+      "width": 96,
+      "height": 96,
+      "sizeBytes": 3175,
+      "border": {
+        "left": 24,
+        "top": 24,
+        "right": 24,
+        "bottom": 26
+      }
+    },
+    "btn-rail-tile-active.png": {
+      "width": 96,
+      "height": 96,
+      "sizeBytes": 3385,
+      "border": {
+        "left": 24,
+        "top": 24,
+        "right": 24,
+        "bottom": 26
+      }
+    },
+    "btn-pill-cream.png": {
+      "width": 128,
+      "height": 64,
+      "sizeBytes": 1260,
+      "border": {
+        "left": 30,
+        "top": 20,
+        "right": 30,
+        "bottom": 22
+      }
+    },
+    "btn-pill-active.png": {
+      "width": 128,
+      "height": 64,
+      "sizeBytes": 4232,
+      "border": {
+        "left": 30,
+        "top": 20,
+        "right": 30,
+        "bottom": 22
+      }
+    },
+    "btn-pill-amber.png": {
+      "width": 128,
+      "height": 64,
+      "sizeBytes": 1307,
+      "border": {
+        "left": 30,
+        "top": 20,
+        "right": 30,
+        "bottom": 22
+      }
+    },
+    "btn-pill-pink.png": {
+      "width": 128,
+      "height": 64,
+      "sizeBytes": 1357,
+      "border": {
+        "left": 30,
+        "top": 20,
+        "right": 30,
+        "bottom": 22
+      }
+    },
+    "btn-circle-pink.png": {
+      "width": 80,
+      "height": 80,
+      "sizeBytes": 1536,
+      "border": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    "btn-circle-green.png": {
+      "width": 80,
+      "height": 80,
+      "sizeBytes": 1439,
+      "border": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    "btn-circle-red.png": {
+      "width": 80,
+      "height": 80,
+      "sizeBytes": 1471,
+      "border": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      }
+    },
+    "panel-composer.png": {
+      "width": 128,
+      "height": 128,
+      "sizeBytes": 3567,
+      "border": {
+        "left": 28,
+        "top": 28,
+        "right": 28,
+        "bottom": 30
+      }
+    },
+    "bubble-assistant.png": {
+      "width": 128,
+      "height": 96,
+      "sizeBytes": 2796,
+      "border": {
+        "left": 22,
+        "top": 20,
+        "right": 22,
+        "bottom": 24
+      }
+    },
+    "bubble-user.png": {
+      "width": 128,
+      "height": 96,
+      "sizeBytes": 2904,
+      "border": {
+        "left": 22,
+        "top": 20,
+        "right": 22,
+        "bottom": 24
+      }
+    }
+  }
+}

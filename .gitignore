@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build & Release outputs
+dist/
+release/
+out/
+*.exe
+*.dmg
+*.AppImage
+*.deb
+*.zip
+
+# Local databases & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.key
+vault.json
+*invite_key*
+*token*.json
+
+# Logs & temporary files
+logs/
+*.log
+*.wav
+.cache/
+tmp/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

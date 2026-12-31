@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="54" viewBox="0 0 290 54" role="img" aria-label="Download for Windows v0.1.0">
+  <defs>
+    <linearGradient id="dlGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f06ba8"/>
+      <stop offset="55%" stop-color="#c95fd4"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="dlSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="dlShadow" x="-4%" y="-8%" width="108%" height="124%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#3b2246" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <g filter="url(#dlShadow)">
+    <rect x="3" y="3" width="284" height="46" rx="23" fill="url(#dlGrad)" stroke="#3b2246" stroke-width="2"/>
+    <rect x="4" y="4" width="282" height="44" rx="22" fill="url(#dlSheen)"/>
+  </g>
+  <g transform="translate(26, 15)" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12"/>
+    <path d="M7 11l5 5 5-5"/>
+    <path d="M5 19h14"/>
+  </g>
+  <text x="60" y="25" fill="#ffffff" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="800" letter-spacing="0.2">Download for Windows</text>
+  <text x="60" y="40" fill="#fce8f4" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600">Installer (.exe) · v0.1.0 · x64</text>
+</svg>
