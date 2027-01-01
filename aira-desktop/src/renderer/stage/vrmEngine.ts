@@ -419,6 +419,7 @@ export class AiraVrmEngine {
   private brukkDuration = 1.65;
   private brukkDir = 1;
   private brukkUsedClip = false;
+  private lastFallClip: string | null = null;
   private getUpTimer = 0;
   private getUpDuration = 1.1;
   private getUpUsedClip = false;
@@ -1297,6 +1298,31 @@ export class AiraVrmEngine {
     else if (this.clips['walk-1']) this.playClip('walk-1', false);
   }
 
+  private pickSitIdleClip(): string | null {
+    for (const k of ['pose-sit-chair', 'sitting-idle', 'sitting-base', 'pose-sitting-2']) {
+      if (this.clips[k]) return k;
+    }
+    return this.clips['pose-sitting-1'] ? 'pose-sitting-1' : null;
+  }
+
+  private pickFallImpactClip(): string | null {
+    const candidates = [
+      'pose-laying',
+      'pose-laying-idle',
+      'pose-sleeping-1',
+      'sad-rejected-3',
+      'sitting-disapproval',
+      'pose-sitting-2',
+      'dwarf-idle',
+    ].filter((k) => Boolean(this.clips[k]));
+    if (candidates.length === 0) return null;
+    const nonRepeat = candidates.filter((k) => k !== this.lastFallClip);
+    const pool = nonRepeat.length > 0 ? nonRepeat : candidates;
+    const chosen = pool[Math.floor(Math.random() * pool.length)]!;
+    this.lastFallClip = chosen;
+    return chosen;
+  }
+
   async setSitting(sit: boolean): Promise<void> {
     if (!this.vrm) return;
     this.isSitting = sit;
@@ -1305,28 +1331,20 @@ export class AiraVrmEngine {
     if (sit) {
       this.petState = 'sitting';
       this.emitReaction(pick(SIT_LINES), 'relaxed', 2000);
-      for (const k of ['stand-to-sit', 'sitting-idle', 'pose-sitting-2', 'pose-sitting-1']) {
+      for (const k of ['stand-to-sit', 'pose-sit-chair', 'sitting-idle', 'sitting-base', 'pose-sitting-2']) {
         this.ensureClipLoaded(k);
       }
       if (this.clips['stand-to-sit']) {
         this.playClip('stand-to-sit', true);
         setTimeout(() => {
           if (this.isSitting && this.petState === 'sitting') {
-            const sitIdle = this.clips['sitting-idle']
-              ? 'sitting-idle'
-              : this.clips['pose-sitting-2']
-                ? 'pose-sitting-2'
-                : 'pose-sitting-1';
-            if (this.clips[sitIdle]) this.playClip(sitIdle, false);
+            const sitIdle = this.pickSitIdleClip();
+            if (sitIdle) this.playClip(sitIdle, false);
           }
         }, 1250);
       } else {
-        const sitIdle = this.clips['sitting-idle']
-          ? 'sitting-idle'
-          : this.clips['pose-sitting-2']
-            ? 'pose-sitting-2'
-            : 'pose-sitting-1';
-        if (this.clips[sitIdle]) this.playClip(sitIdle, false);
+        const sitIdle = this.pickSitIdleClip();
+        if (sitIdle) this.playClip(sitIdle, false);
       }
     } else {
       this.petState = 'idle';
@@ -1390,12 +1408,8 @@ export class AiraVrmEngine {
     this.mixer.addEventListener('finished', (ev: { action: THREE.AnimationAction }) => {
       if (ev.action !== this.currentAction) return;
       if (this.isSitting) {
-        const sitIdle = this.clips['sitting-idle']
-          ? 'sitting-idle'
-          : this.clips['pose-sitting-2']
-            ? 'pose-sitting-2'
-            : 'pose-sitting-1';
-        if (this.clips[sitIdle]) this.playClip(sitIdle, false);
+        const sitIdle = this.pickSitIdleClip();
+        if (sitIdle) this.playClip(sitIdle, false);
         return;
       }
       if (this.petState === 'idle') {
@@ -1433,8 +1447,15 @@ export class AiraVrmEngine {
         'malu-1',
         'angry-2',
         'laughing-1',
-        'pose-sitting-1',
+        'pose-sit-chair',
+        'sitting-idle',
+        'stand-to-sit',
         'sit-to-stand',
+        'pose-laying',
+        'pose-laying-idle',
+        'pose-sleeping-1',
+        'sad-rejected-3',
+        'sitting-disapproval',
         'happy-walk',
       ].filter((k) => k !== firstKey && Boolean(vrmaUrls[k]));
       void this.loadCoreVrmasGently(coreKeys, gen, token);
@@ -1521,12 +1542,8 @@ export class AiraVrmEngine {
       this.oneShotFallbackTimer = null;
       if (this.currentAction !== action || !this.currentActionLoopOnce) return;
       if (this.isSitting) {
-        const sitIdle = this.clips['sitting-idle']
-          ? 'sitting-idle'
-          : this.clips['pose-sitting-2']
-            ? 'pose-sitting-2'
-            : 'pose-sitting-1';
-        if (this.clips[sitIdle]) this.playClip(sitIdle, false);
+        const sitIdle = this.pickSitIdleClip();
+        if (sitIdle) this.playClip(sitIdle, false);
         return;
       }
       if (this.petState === 'idle') {
@@ -1661,12 +1678,8 @@ export class AiraVrmEngine {
 
   playNextIdle(): void {
     if (this.isSitting) {
-      const sitKey = this.clips['sitting-idle']
-        ? 'sitting-idle'
-        : this.clips['pose-sitting-2']
-          ? 'pose-sitting-2'
-          : 'pose-sitting-1';
-      if (this.clips[sitKey]) {
+      const sitKey = this.pickSitIdleClip();
+      if (sitKey) {
         this.playClip(sitKey, false);
         return;
       }
@@ -1808,11 +1821,7 @@ export class AiraVrmEngine {
           this.swayVelZ += this.brukkDir * 2.2;
           this.forceBlushTimer = 3.5;
           this.emitReaction(pick(BRUKK_LINES), 'angry', 500);
-          const fallClip = this.clips['pose-sitting-1']
-            ? 'pose-sitting-1'
-            : this.clips['pose-laying']
-              ? 'pose-laying'
-              : null;
+          const fallClip = this.pickFallImpactClip();
           this.brukkUsedClip = Boolean(fallClip && this.playClip(fallClip, false));
         } else {
           this.petState = 'landing';

@@ -43,8 +43,14 @@ Fast, expressive, zero mandatory server — supports **Bring Your Own Key (BYOK)
 ## Preview Modes
 
 <div align="center">
-  <img src="docs/assets/preview-showcase.jpg" alt="Open-Aira Studio Chat Mode, Transparent Desktop Pet, and Immersive Game Arena" width="100%" />
+  <img src="docs/assets/preview-studio-chat.jpg" alt="Open-Aira Studio Chat Mode" width="100%" />
 </div>
+
+<p align="center">
+  <img src="docs/assets/preview-splash.jpg" alt="Open-Aira Loading Splash Screen" width="49%" />
+  &nbsp;
+  <img src="docs/assets/preview-desktop-pet.jpg" alt="Open-Aira Transparent Desktop Pet Overlay" width="49%" />
+</p>
 
 | Mode | Highlights |
 | --- | --- |
