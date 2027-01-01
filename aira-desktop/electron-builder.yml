@@ -1,5 +1,6 @@
 appId: com.openaira.desktop
 productName: Open-Aira
+afterPack: scripts/afterPack.cjs
 directories:
   output: release
 files:

@@ -505,6 +505,10 @@ function registerIpcHandlers(): void {
   });
 }
 
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.openaira.desktop');
+}
+
 app.whenReady().then(async () => {
   const userData = app.getPath('userData');
   const dbPath = path.join(userData, 'aira.db');
