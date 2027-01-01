@@ -1247,7 +1247,7 @@ export class AiraVrmEngine {
     const midY = (b.top + b.bottom) / 2;
 
     for (const w of this.cachedWinRects) {
-      // 1. Duduk di atas tab / titlebar jendela
+      // 1. Duduk di atas tab / titlebar jendela (turunkan -0.43 unit agar pinggul/paha duduk di tepi atas tab & kaki menjuntai)
       if (
         footX >= w.left + 14 &&
         footX <= w.right - 14 &&
@@ -1255,7 +1255,7 @@ export class AiraVrmEngine {
       ) {
         this.perchedWindowHwnd = w.hwnd;
         this.perchedSide = 'top';
-        const anchorY = this.screenYToWorldY(w.top + 8);
+        const anchorY = this.screenYToWorldY(w.top + 8) - 0.43;
         this.floorOverrideY = anchorY;
         this.floorY = anchorY;
         this.modelPos.y = anchorY;
@@ -1307,13 +1307,9 @@ export class AiraVrmEngine {
 
   private pickFallImpactClip(): string | null {
     const candidates = [
-      'pose-laying',
-      'pose-laying-idle',
-      'pose-sleeping-1',
-      'sad-rejected-3',
-      'sitting-disapproval',
-      'pose-sitting-2',
-      'dwarf-idle',
+      'hard-landing',
+      'falling-down',
+      'pose-sitting-1',
     ].filter((k) => Boolean(this.clips[k]));
     if (candidates.length === 0) return null;
     const nonRepeat = candidates.filter((k) => k !== this.lastFallClip);
@@ -1451,11 +1447,9 @@ export class AiraVrmEngine {
         'sitting-idle',
         'stand-to-sit',
         'sit-to-stand',
-        'pose-laying',
-        'pose-laying-idle',
-        'pose-sleeping-1',
-        'sad-rejected-3',
-        'sitting-disapproval',
+        'hard-landing',
+        'falling-down',
+        'pose-sitting-1',
         'happy-walk',
       ].filter((k) => k !== firstKey && Boolean(vrmaUrls[k]));
       void this.loadCoreVrmasGently(coreKeys, gen, token);
@@ -1908,7 +1902,7 @@ export class AiraVrmEngine {
         this.petState = 'falling';
         this.fallVelY = 0;
       } else if (this.perchedSide === 'top') {
-        const nextY = this.screenYToWorldY(targetWin.top + 8);
+        const nextY = this.screenYToWorldY(targetWin.top + 8) - 0.43;
         this.floorOverrideY = nextY;
         this.floorY = nextY;
         this.modelPos.y = nextY;
