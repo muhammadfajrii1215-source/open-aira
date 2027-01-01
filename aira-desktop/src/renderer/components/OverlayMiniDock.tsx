@@ -463,7 +463,7 @@ const OverlayMiniDockInner: React.FC<Props> = ({
                 : `Bicara ke ${characterName}`
             }
           >
-            <IconPhoneMic size={15} active={micActive} />
+            <IconPhoneMic size={19} active={micActive} />
           </button>
 
           <input

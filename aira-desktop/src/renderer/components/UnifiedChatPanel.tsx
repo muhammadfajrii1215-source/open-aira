@@ -337,7 +337,7 @@ const UnifiedChatPanelInner: React.FC<Props> = ({
                 title="Mode Beranda"
                 aria-label="Mode Beranda"
               >
-                <Home size={16} strokeWidth={2.2} />
+                <Home size={18} strokeWidth={2.2} />
               </button>
 
               <span className="hud-toolbar-sep" aria-hidden="true" />
@@ -353,7 +353,7 @@ const UnifiedChatPanelInner: React.FC<Props> = ({
                   title="Lampirkan foto atau kamera"
                   aria-label="Lampirkan foto atau kamera"
                 >
-                  <Plus size={17} strokeWidth={2.4} />
+                  <Plus size={19} strokeWidth={2.4} />
                 </button>
 
                 {attachMenuOpen && (
@@ -399,7 +399,7 @@ const UnifiedChatPanelInner: React.FC<Props> = ({
                 title="Kirim stiker"
                 aria-label="Kirim stiker"
               >
-                <Smile size={16} strokeWidth={2.2} />
+                <Smile size={18} strokeWidth={2.2} />
               </button>
 
               <button
@@ -409,7 +409,7 @@ const UnifiedChatPanelInner: React.FC<Props> = ({
                 title={screenVisionOn ? 'Matikan Lihat Layar' : 'Aktifkan Lihat Layar'}
                 aria-label={screenVisionOn ? 'Matikan Lihat Layar' : 'Aktifkan Lihat Layar'}
               >
-                <Eye size={16} strokeWidth={2.2} />
+                <Eye size={18} strokeWidth={2.2} />
                 {screenVisionOn && <span className="hud-tool-pill-text">Layar</span>}
               </button>
             </div>
@@ -426,7 +426,7 @@ const UnifiedChatPanelInner: React.FC<Props> = ({
                 title={micTitle}
                 aria-label={micTitle}
               >
-                <Mic size={16} strokeWidth={2.2} />
+                <Mic size={20} strokeWidth={2.3} />
                 {(micActive || micTranscribing || pttArmed) && (
                   <span className="hud-tool-pill-text">{micLabel}</span>
                 )}
@@ -459,7 +459,7 @@ const UnifiedChatPanelInner: React.FC<Props> = ({
                   title="Kirim"
                   aria-label="Kirim"
                 >
-                  <ArrowUp size={18} strokeWidth={2.5} />
+                  <ArrowUp size={19} strokeWidth={2.5} />
                 </button>
               )}
             </div>

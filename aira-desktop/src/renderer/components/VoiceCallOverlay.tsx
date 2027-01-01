@@ -74,7 +74,7 @@ export const VoiceCallOverlay: React.FC<Props> = ({
           onClick={onToggleMic}
           title={micActive ? 'Jeda mikrofon' : 'Aktifkan mikrofon'}
         >
-          {micActive ? <Mic size={22} /> : <MicOff size={22} />}
+          {micActive ? <Mic size={26} /> : <MicOff size={26} />}
         </button>
         <button
           type="button"
