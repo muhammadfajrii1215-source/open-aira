@@ -1124,6 +1124,10 @@ export class AiraVrmEngine {
       // Klik 2× lalu tahan & geser -> langsung angkat di mana saja (termasuk kepala!)
       const isAboveFloor = this.doubleClickLiftArmed || nextY > this.floorY + 0.12;
       if (isAboveFloor) {
+        if (this.wasSittingBeforeDrag || this.isSitting || this.perchedWindowHwnd !== null) {
+          this.releasePerchToStand(false);
+          this.wasSittingBeforeDrag = false;
+        }
         if (this.petState !== 'lifted') {
           this.petState = 'lifted';
           this.forceBlushTimer = 2.4;
@@ -1141,6 +1145,16 @@ export class AiraVrmEngine {
           this.emitReaction(pick(SHAKE_LINES), 'surprised', 3200);
         }
       } else {
+        // Geser ke samping saat duduk: kalau keluar dari lebar jendela, lepas kursi agar berdiri/turun
+        if (this.perchedWindowHwnd !== null && this.perchedSide === 'top') {
+          const w = this.cachedWinRects.find((win) => win.hwnd === this.perchedWindowHwnd);
+          const b = this.cachedBounds;
+          const seatX = b ? (b.left + b.right) / 2 : e.clientX;
+          if (!w || seatX < w.left + 8 || seatX > w.right - 8) {
+            this.releasePerchToStand(false);
+            this.wasSittingBeforeDrag = false;
+          }
+        }
         // Geser mulus di lantai tanpa berjalan — pertahankan pose saat ini!
         this.petState = this.wasSittingBeforeDrag ? 'sitting' : 'sliding';
         this.modelPos.y = this.floorY;
@@ -1210,7 +1224,11 @@ export class AiraVrmEngine {
         this.petState = this.wasSittingBeforeDrag ? 'sitting' : 'idle';
         this.ensureAnimationAlive();
         this.emitReaction('Oke, aku pindah ke sini deh~', 'relaxed', 2200);
-      } else if (this.overlayMode && this.trySnapToWindowEdge()) {
+      } else if (
+        this.overlayMode &&
+        !(this.downPx.y - this.lastDragPx.y > 42 && this.petState === 'lifted') &&
+        this.trySnapToWindowEdge()
+      ) {
         // Berhasil bertengger duduk di tab atas jendela atau berpegangan di pinggir jendela!
       } else if (this.petState === 'lifted' && this.modelPos.y > this.floorY + 0.06) {
         // Jatuh gravitasi ke lantai / Taskbar (catat ketinggian awal jatuh!)
@@ -1233,6 +1251,27 @@ export class AiraVrmEngine {
     this.rightMovingFloor = false;
     this.dragMode = 'none';
   };
+
+  private releasePerchToStand(startFall: boolean): void {
+    this.perchedWindowHwnd = null;
+    this.perchedSide = null;
+    this.floorOverrideY = null;
+    this.recomputeFloorForMode();
+    if (this.isSitting) {
+      this.isSitting = false;
+      this.onSitStateChange?.(false);
+    }
+    if (startFall) {
+      this.dropStartY = this.modelPos.y;
+      this.petState = 'falling';
+      this.fallVelY = 0;
+      if (this.clips['sit-to-stand']) {
+        this.playClip('sit-to-stand', true);
+      } else {
+        this.playNextIdle();
+      }
+    }
+  }
 
   /**
    * Deteksi tepi atas / samping jendela aplikasi Windows (ala Kyndred):
@@ -1886,21 +1925,29 @@ export class AiraVrmEngine {
     this.vrmRoot.rotation.z = this.swayAngleZ;
     this.vrmRoot.rotation.x = this.swayAngleX;
 
-    // 5b. Pantau jendela yang ditumpangi Aira (duduk/berpegangan) — bila ditutup/minimize, turun lembut ke taskbar!
-    if (this.overlayMode && this.perchedWindowHwnd !== null && performance.now() - this.lastPerchCheckAt > 900) {
+    // 5b. Pantau jendela yang ditumpangi Aira (duduk/berpegangan) — bila ditutup/minimize, keluar tab, atau ditimpa window lain, langsung berdiri & turun!
+    if (this.overlayMode && this.perchedWindowHwnd !== null && performance.now() - this.lastPerchCheckAt > 350) {
       this.lastPerchCheckAt = performance.now();
       this.refreshDesktopWindowsIfNeeded();
-      const targetWin = this.cachedWinRects.find((w) => w.hwnd === this.perchedWindowHwnd);
-      if (!targetWin) {
-        this.perchedWindowHwnd = null;
-        this.perchedSide = null;
-        this.floorOverrideY = null;
-        this.isSitting = false;
-        this.onSitStateChange?.(false);
-        this.recomputeFloorForMode();
-        this.dropStartY = this.modelPos.y;
-        this.petState = 'falling';
-        this.fallVelY = 0;
+      const targetIdx = this.cachedWinRects.findIndex((w) => w.hwnd === this.perchedWindowHwnd);
+      const targetWin = targetIdx >= 0 ? this.cachedWinRects[targetIdx] : undefined;
+      const b = this.cachedBounds;
+      const seatX = b ? (b.left + b.right) / 2 : null;
+      const outOfTabWidth =
+        Boolean(targetWin && this.perchedSide === 'top' && seatX !== null) &&
+        (seatX! < targetWin!.left + 8 || seatX! > targetWin!.right - 8);
+      const coveredByFrontWindow =
+        Boolean(targetWin && this.perchedSide === 'top' && seatX !== null) &&
+        this.cachedWinRects.slice(0, targetIdx).some(
+          (front) =>
+            front.left <= seatX! &&
+            seatX! <= front.right &&
+            front.top <= targetWin!.top + 20 &&
+            front.bottom >= targetWin!.top + 8,
+        );
+
+      if (!targetWin || outOfTabWidth || coveredByFrontWindow) {
+        this.releasePerchToStand(true);
       } else if (this.perchedSide === 'top') {
         const nextY = this.screenYToWorldY(targetWin.top + 8) - 0.43;
         this.floorOverrideY = nextY;
